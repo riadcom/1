@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="SmartClinic AI - نظام ذكي مفتوح المصدر يربط بين المريض والرعاية المناسبة بأسرع وقت ممكن">
+    <title>SmartClinic AI - مساعدة كل مريض على الحصول على الرعاية الصحية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0EA5E9; --primary-light: #38BDF8; --secondary: #10B981; --accent: #F59E0B;
+            --gray-50: #F8FAFC; --gray-100: #F1F5F9; --gray-200: #E2E8F0; --gray-300: #CBD5E1;
+            --gray-400: #94A3B8; --gray-500: #64748B; --gray-600: #475569; --gray-700: #334155;
+            --gray-800: #1E293B; --gray-900: #0F172A; --white: #FFFFFF;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6; color: var(--gray-800); background: var(--white);
+            overflow-x: hidden; -webkit-font-smoothing: antialiased;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+        @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); } 50% { box-shadow: 0 0 40px rgba(14, 165, 233, 0.6); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.05); } }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        .animate-float-delay-1 { animation: float 6s ease-in-out infinite 1s; }
+        .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+        @media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+        @media (min-width: 1024px) { .container { padding: 0 2rem; } }
+        .gradient-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, #22D3EE 100%); }
+        .gradient-hero { background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 30%, var(--white) 100%); }
+        .text-gradient { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem 1.5rem; border-radius: 9999px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: none; text-decoration: none; white-space: nowrap; }
+        @media (min-width: 640px) { .btn { font-size: 1rem; padding: 1rem 2rem; } }
+        .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: var(--white); box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 30px rgba(14, 165, 233, 0.4); }
+        .btn-outline { background: transparent; color: var(--gray-700); border: 2px solid var(--gray-200); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: rgba(14, 165, 233, 0.05); }
+        .btn-white { background: var(--white); color: var(--primary); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); }
+        .btn-white:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 30px rgba(255, 255, 255, 0.2); }
+        .btn-large { padding: 1rem 1.5rem; font-size: 1rem; }
+        @media (min-width: 640px) { .btn-large { padding: 1.125rem 2.5rem; font-size: 1.125rem; } }
+        .section-padding { padding: 4rem 0; }
+        @media (min-width: 768px) { .section-padding { padding: 6rem 0; } }
+        @media (min-width: 1024px) { .section-padding { padding: 8rem 0; } }
+        .medical-pattern { background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230EA5E9' fill-opacity='0.02'%3E%3Cpath d='M48 44v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-40V0h-2v4h-4v2h4v4h2V6h4V4h-4zM8 44v-4H6v4H2v2h4v4h2v-4h4v-2H8zM8 4V0H6v4H2v2h4v4h2V6h4V4H8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+
+        /* Navbar */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); padding: 0.75rem 0; }
+        @media (min-width: 768px) { .navbar { padding: 1rem 0; } }
+        .navbar.scrolled { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08); padding: 0.5rem 0; }
+        .navbar-content { display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+        @media (min-width: 640px) { .logo { gap: 0.75rem; } }
+        .logo-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); }
+        @media (min-width: 640px) { .logo-icon { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; } }
+        .logo-icon i { color: var(--white); font-size: 1rem; }
+        @media (min-width: 640px) { .logo-icon i { font-size: 1.125rem; } }
+        .logo-text { font-size: 1.1rem; font-weight: 800; color: var(--gray-900); }
+        @media (min-width: 640px) { .logo-text { font-size: 1.25rem; } }
+        .logo-text span { color: var(--primary); }
+        .nav-links { display: none; align-items: center; gap: 2rem; }
+        @media (min-width: 1024px) { .nav-links { display: flex; } }
+        .nav-links a { color: var(--gray-600); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: all 0.3s; position: relative; padding: 0.5rem 0; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a::after { content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.3s; border-radius: 2px; }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-buttons { display: none; align-items: center; gap: 1rem; }
+        @media (min-width: 1024px) { .nav-buttons { display: flex; } }
+        .btn-ghost { background: transparent; color: var(--gray-600); padding: 0.5rem 1rem; font-size: 0.9rem; }
+        .btn-ghost:hover { color: var(--primary); background: rgba(14, 165, 233, 0.08); }
+        .mobile-menu-btn { display: flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; background: var(--gray-100); border: none; border-radius: 0.5rem; cursor: pointer; font-size: 1.25rem; color: var(--gray-700); transition: all 0.3s; }
+        .mobile-menu-btn:hover { background: var(--gray-200); color: var(--primary); }
+        @media (min-width: 1024px) { .mobile-menu-btn { display: none; } }
+        .mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15); border-top: 1px solid var(--gray-100); z-index: 999; }
+        .mobile-menu.active { display: block; animation: slideUp 0.3s ease; }
+        .mobile-menu a { display: block; padding: 1rem 0; color: var(--gray-700); text-decoration: none; font-weight: 500; border-bottom: 1px solid var(--gray-100); transition: all 0.3s; }
+        .mobile-menu a:hover { color: var(--primary); padding-right: 0.5rem; }
+
+        /* Hero */
+        .hero { min-height: 100vh; padding-top: 5rem; position: relative; overflow: hidden; display: flex; align-items: center; }
+        @media (min-width: 768px) { .hero { padding-top: 6rem; } }
+        .hero-bg-orb { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.6; z-index: 0; }
+        .hero-bg-orb-1 { width: 300px; height: 300px; background: linear-gradient(135deg, #BAE6FD, #7DD3FC); top: 10%; left: -100px; }
+        @media (min-width: 768px) { .hero-bg-orb-1 { width: 500px; height: 500px; top: 5%; } }
+        .hero-bg-orb-2 { width: 250px; height: 250px; background: linear-gradient(135deg, #D1FAE5, #6EE7B7); bottom: 15%; right: -50px; }
+        @media (min-width: 768px) { .hero-bg-orb-2 { width: 400px; height: 400px; } }
+        .hero-bg-orb-3 { width: 200px; height: 200px; background: linear-gradient(135deg, #FEF3C7, #FCD34D); top: 40%; right: 10%; opacity: 0.4; }
+        .floating-element { position: absolute; display: none; z-index: 1; }
+        @media (min-width: 1024px) { .floating-element { display: flex; } }
+        .floating-badge { align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background: var(--white); border-radius: 1rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); font-size: 0.875rem; font-weight: 600; color: var(--gray-700); }
+        .floating-badge i { width: 2rem; height: 2rem; border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: var(--white); }
+        .floating-badge.whatsapp i { background: #22C55E; }
+        .floating-badge.calendar i { background: var(--primary); }
+        .floating-badge.shield i { background: #8B5CF6; }
+        .floating-badge.bolt i { background: var(--accent); }
+        .floating-badge-1 { top: 15%; left: 5%; animation: float 5s ease-in-out infinite; }
+        .floating-badge-2 { top: 25%; left: 15%; animation: float 6s ease-in-out infinite 0.5s; }
+        .floating-badge-3 { bottom: 25%; left: 8%; animation: float 5.5s ease-in-out infinite 1s; }
+        .floating-badge-4 { top: 20%; right: 8%; animation: float 6.5s ease-in-out infinite 1.5s; }
+        .hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; padding: 2rem 0; }
+        @media (min-width: 1024px) { .hero-content { grid-template-columns: 1fr 1fr; gap: 4rem; padding: 3rem 0; } }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border: 1px solid #BAE6FD; border-radius: 9999px; padding: 0.5rem 1rem; margin-bottom: 1.25rem; font-size: 0.8rem; }
+        @media (min-width: 640px) { .hero-badge { padding: 0.625rem 1.25rem; font-size: 0.875rem; margin-bottom: 1.5rem; } }
+        .hero-badge-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; animation: pulse 2s infinite; }
+        .hero-badge span { font-weight: 600; color: #0369A1; }
+        .hero-title { font-size: 1.875rem; font-weight: 800; line-height: 1.3; color: var(--gray-900); margin-bottom: 1.25rem; }
+        @media (min-width: 640px) { .hero-title { font-size: 2.5rem; } }
+        @media (min-width: 1024px) { .hero-title { font-size: 3.25rem; margin-bottom: 1.5rem; } }
+        .hero-description { font-size: 1rem; color: var(--gray-600); margin-bottom: 1.5rem; line-height: 1.8; max-width: 500px; }
+        @media (min-width: 640px) { .hero-description { font-size: 1.125rem; margin-bottom: 2rem; } }
+        .hero-buttons { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+        @media (min-width: 640px) { .hero-buttons { flex-direction: row; gap: 1rem; margin-bottom: 2.5rem; } }
+        .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+        @media (min-width: 640px) { .hero-stats { gap: 1.5rem; } }
+        .hero-stat { text-align: center; padding: 1rem 0.5rem; background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px); border-radius: 1rem; border: 1px solid rgba(255, 255, 255, 0.5); }
+        @media (min-width: 640px) { .hero-stat { padding: 1.25rem 1rem; } }
+        .hero-stat-value { font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-bottom: 0.25rem; }
+        @media (min-width: 640px) { .hero-stat-value { font-size: 1.75rem; } }
+        @media (min-width: 1024px) { .hero-stat-value { font-size: 2rem; } }
+        .hero-stat-label { font-size: 0.65rem; color: var(--gray-500); line-height: 1.4; }
+        @media (min-width: 640px) { .hero-stat-label { font-size: 0.8rem; } }
+
+        /* Dashboard */
+        .dashboard-preview { position: relative; perspective: 1000px; }
+        .dashboard-card { background: var(--white); border-radius: 1.5rem; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.12), 0 10px 30px rgba(14, 165, 233, 0.1); padding: 1.25rem; border: 1px solid var(--gray-100); animation: pulse-glow 4s ease-in-out infinite; transform-style: preserve-3d; transition: transform 0.3s; }
+        @media (min-width: 640px) { .dashboard-card { padding: 1.5rem; border-radius: 2rem; } }
+        .dashboard-card:hover { transform: rotateY(-5deg) rotateX(5deg); }
+        .dashboard-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--gray-100); }
+        .dashboard-title { display: flex; align-items: center; gap: 0.75rem; }
+        .dashboard-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1rem; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); }
+        @media (min-width: 640px) { .dashboard-icon { width: 2.5rem; height: 2.5rem; font-size: 1.125rem; } }
+        .dashboard-title-text h3 { font-size: 0.9rem; font-weight: 700; color: var(--gray-900); }
+        .dashboard-title-text p { font-size: 0.7rem; color: var(--gray-500); }
+        @media (min-width: 640px) { .dashboard-title-text h3 { font-size: 1rem; } .dashboard-title-text p { font-size: 0.75rem; } }
+        .dashboard-status { display: flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.75rem; background: #ECFDF5; border-radius: 9999px; }
+        .status-dot { width: 6px; height: 6px; background: #22C55E; border-radius: 50%; animation: pulse 2s infinite; }
+        .dashboard-status span { font-size: 0.7rem; color: #16A34A; font-weight: 600; }
+        .platform-tabs { display: flex; gap: 0.375rem; margin-bottom: 1rem; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: none; }
+        .platform-tabs::-webkit-scrollbar { display: none; }
+        .platform-tab { display: flex; align-items: center; gap: 0.375rem; padding: 0.375rem 0.75rem; border-radius: 0.625rem; font-size: 0.75rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: all 0.3s; border: none; background: var(--gray-100); color: var(--gray-600); flex-shrink: 0; }
+        @media (min-width: 640px) { .platform-tab { padding: 0.5rem 1rem; font-size: 0.8rem; } }
+        .platform-tab.active { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: var(--white); box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); }
+        .platform-tab-count { padding: 0.125rem 0.375rem; border-radius: 9999px; font-size: 0.65rem; background: rgba(0, 0, 0, 0.1); }
+        .platform-tab.active .platform-tab-count { background: rgba(255, 255, 255, 0.25); }
+        .chat-messages { display: flex; flex-direction: column; gap: 0.75rem; }
+        .chat-message { display: flex; gap: 0.625rem; align-items: flex-end; }
+        .chat-message.user { flex-direction: row-reverse; }
+        .chat-avatar { width: 1.75rem; height: 1.75rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.7rem; font-weight: 700; }
+        @media (min-width: 640px) { .chat-avatar { width: 2rem; height: 2rem; font-size: 0.75rem; } }
+        .chat-avatar.ai { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: var(--white); }
+        .chat-avatar.user { background: var(--gray-300); color: var(--gray-600); }
+        .chat-bubble { padding: 0.625rem 0.875rem; border-radius: 1rem; max-width: 85%; }
+        @media (min-width: 640px) { .chat-bubble { padding: 0.75rem 1rem; } }
+        .chat-bubble.ai { background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border-top-right-radius: 0.25rem; }
+        .chat-bubble.user { background: var(--gray-100); border-top-left-radius: 0.25rem; }
+        .chat-bubble p { font-size: 0.75rem; color: var(--gray-700); line-height: 1.6; }
+        @media (min-width: 640px) { .chat-bubble p { font-size: 0.8rem; } }
+        .chat-bubble-time { font-size: 0.6rem; color: var(--gray-400); margin-top: 0.25rem; display: block; }
+        .chat-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.5rem; }
+        .chat-tag { padding: 0.25rem 0.5rem; background: var(--white); border: 1px solid #BAE6FD; border-radius: 0.375rem; font-size: 0.65rem; color: var(--primary); font-weight: 600; }
+        @media (min-width: 640px) { .chat-tag { padding: 0.25rem 0.625rem; font-size: 0.7rem; } }
+        .quick-actions { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-100); }
+        .quick-actions-title { font-size: 0.7rem; color: var(--gray-500); margin-bottom: 0.5rem; }
+        .quick-actions-buttons { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+        .quick-action-btn { padding: 0.375rem 0.75rem; background: var(--gray-50); border: none; border-radius: 0.5rem; font-size: 0.7rem; color: var(--gray-600); cursor: pointer; transition: all 0.3s; font-weight: 500; }
+        @media (min-width: 640px) { .quick-action-btn { padding: 0.5rem 1rem; font-size: 0.75rem; } }
+        .quick-action-btn:hover { background: #F0F9FF; color: var(--primary); }
+        .response-badge { position: absolute; bottom: -0.75rem; left: -0.75rem; background: var(--white); border-radius: 1rem; padding: 0.75rem 1rem; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12); border: 1px solid var(--gray-100); display: flex; align-items: center; gap: 0.625rem; animation: float 4s ease-in-out infinite; z-index: 10; }
+        @media (min-width: 640px) { .response-badge { bottom: -1rem; left: -1rem; padding: 1rem; } }
+        .response-badge-icon { width: 2rem; height: 2rem; background: linear-gradient(135deg, #DCFCE7, #BBF7D0); border-radius: 0.625rem; display: flex; align-items: center; justify-content: center; color: #16A34A; font-size: 0.875rem; }
+        @media (min-width: 640px) { .response-badge-icon { width: 2.5rem; height: 2.5rem; font-size: 1rem; } }
+        .response-badge-text p { font-size: 0.7rem; font-weight: 600; color: var(--gray-700); }
+        .response-badge-text span { font-size: 1rem; font-weight: 800; color: #16A34A; }
+        @media (min-width: 640px) { .response-badge-text p { font-size: 0.8rem; } .response-badge-text span { font-size: 1.25rem; } }
+
+        /* Wave Separator */
+        .wave-separator { position: absolute; bottom: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; z-index: 3; }
+        .wave-separator svg { position: relative; display: block; width: calc(100% + 2px); height: 60px; }
+        @media (min-width: 768px) { .wave-separator svg { height: 100px; } }
+
+        /* Section Headers */
+        .section-header { text-align: center; max-width: 700px; margin: 0 auto 2.5rem; }
+        @media (min-width: 768px) { .section-header { margin-bottom: 4rem; } }
+        .section-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; }
+        @media (min-width: 640px) { .section-badge { padding: 0.625rem 1.25rem; font-size: 0.875rem; margin-bottom: 1.25rem; } }
+        .section-badge.blue { background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border: 1px solid #BAE6FD; color: #0369A1; }
+        .section-badge.green { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); border: 1px solid #A7F3D0; color: #047857; }
+        .section-badge.amber { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border: 1px solid #FDE68A; color: #B45309; }
+        .section-badge.purple { background: linear-gradient(135deg, #F3E8FF, #E9D5FF); border: 1px solid #D8B4FE; color: #7C3AED; }
+        .section-title { font-size: 1.625rem; font-weight: 800; color: var(--gray-900); margin-bottom: 0.875rem; line-height: 1.3; }
+        @media (min-width: 640px) { .section-title { font-size: 2.25rem; margin-bottom: 1rem; } }
+        @media (min-width: 1024px) { .section-title { font-size: 2.75rem; } }
+        .section-description { font-size: 0.95rem; color: var(--gray-600); line-height: 1.8; }
+        @media (min-width: 640px) { .section-description { font-size: 1.125rem; } }
+
+        /* Features */
+        .features-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        @media (min-width: 640px) { .features-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+        @media (min-width: 1024px) { .features-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+        .feature-card { background: var(--white); border-radius: 1.25rem; padding: 1.5rem; border: 1px solid var(--gray-100); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+        @media (min-width: 640px) { .feature-card { padding: 2rem; border-radius: 1.5rem; } }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--secondary)); transform: scaleX(0); transition: transform 0.4s; }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1); border-color: transparent; }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon { width: 3rem; height: 3rem; border-radius: 0.875rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--white); font-size: 1.25rem; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); transition: transform 0.3s; }
+        @media (min-width: 640px) { .feature-icon { width: 3.5rem; height: 3.5rem; font-size: 1.5rem; margin-bottom: 1.5rem; } }
+        .feature-card:hover .feature-icon { transform: scale(1.1) rotate(5deg); }
+        .feature-icon.blue { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); }
+        .feature-icon.green { background: linear-gradient(135deg, var(--secondary) 0%, #34D399 100%); }
+        .feature-icon.amber { background: linear-gradient(135deg, var(--accent) 0%, #FBBF24 100%); }
+        .feature-icon.purple { background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%); }
+        .feature-icon.pink { background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%); }
+        .feature-icon.cyan { background: linear-gradient(135deg, #06B6D4 0%, #22D3EE 100%); }
+        .feature-title { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.625rem; }
+        @media (min-width: 640px) { .feature-title { font-size: 1.25rem; margin-bottom: 0.75rem; } }
+        .feature-card:hover .feature-title { color: var(--primary); }
+        .feature-description { color: var(--gray-600); line-height: 1.7; font-size: 0.875rem; }
+        @media (min-width: 640px) { .feature-description { font-size: 0.95rem; } }
+        .additional-features { margin-top: 2.5rem; background: linear-gradient(135deg, var(--gray-50) 0%, #F0F9FF 100%); border-radius: 1.25rem; padding: 1.5rem; }
+        @media (min-width: 640px) { .additional-features { margin-top: 3rem; padding: 2rem; border-radius: 1.5rem; } }
+        @media (min-width: 1024px) { .additional-features { padding: 2.5rem; } }
+        .additional-features-title { text-align: center; margin-bottom: 1.5rem; }
+        .additional-features-title h3 { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.375rem; }
+        @media (min-width: 640px) { .additional-features-title h3 { font-size: 1.5rem; } }
+        .additional-features-title p { color: var(--gray-600); font-size: 0.875rem; }
+        .additional-features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+        @media (min-width: 640px) { .additional-features-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+        @media (min-width: 1024px) { .additional-features-grid { grid-template-columns: repeat(6, 1fr); } }
+        .additional-feature { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 1rem 0.5rem; background: var(--white); border-radius: 0.875rem; transition: all 0.3s; border: 1px solid transparent; }
+        @media (min-width: 640px) { .additional-feature { padding: 1.25rem 0.75rem; } }
+        .additional-feature:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); border-color: var(--gray-100); transform: translateY(-3px); }
+        .additional-feature-icon { width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border-radius: 0.625rem; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1rem; margin-bottom: 0.625rem; transition: transform 0.3s; }
+        @media (min-width: 640px) { .additional-feature-icon { width: 3rem; height: 3rem; font-size: 1.25rem; margin-bottom: 0.75rem; } }
+        .additional-feature:hover .additional-feature-icon { transform: scale(1.1); }
+        .additional-feature span { font-size: 0.75rem; font-weight: 600; color: var(--gray-700); }
+        @media (min-width: 640px) { .additional-feature span { font-size: 0.875rem; } }
+
+        /* How It Works */
+        .how-it-works { background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 100%); position: relative; }
+        .how-it-works::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gray-200), transparent); }
+        .steps-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 640px) { .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+        @media (min-width: 1024px) { .steps-grid { grid-template-columns: repeat(4, 1fr); gap: 2rem; } }
+        .step-card { position: relative; background: var(--white); border-radius: 1.25rem; padding: 1.5rem; border: 1px solid var(--gray-100); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        @media (min-width: 640px) { .step-card { padding: 2rem; border-radius: 1.5rem; } }
+        .step-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1); }
+        .step-number { position: absolute; top: -0.75rem; right: -0.5rem; width: 2.25rem; height: 2.25rem; background: linear-gradient(135deg, var(--gray-800) 0%, var(--gray-700) 100%); border-radius: 0.625rem; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 0.8rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); }
+        @media (min-width: 640px) { .step-number { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; top: -1rem; right: -0.75rem; } }
+        .step-icon { width: 3.5rem; height: 3.5rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; color: var(--white); font-size: 1.5rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); transition: transform 0.3s; }
+        @media (min-width: 640px) { .step-icon { width: 4rem; height: 4rem; font-size: 1.75rem; margin-bottom: 1.5rem; } }
+        .step-card:hover .step-icon { transform: scale(1.1) rotate(-5deg); }
+        .step-icon.sky { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); }
+        .step-icon.emerald { background: linear-gradient(135deg, var(--secondary) 0%, #34D399 100%); }
+        .step-icon.amber { background: linear-gradient(135deg, var(--accent) 0%, #FBBF24 100%); }
+        .step-icon.purple { background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%); }
+        .step-title { font-size: 1.1rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.625rem; }
+        @media (min-width: 640px) { .step-title { font-size: 1.25rem; margin-bottom: 0.75rem; } }
+        .step-card:hover .step-title { color: var(--primary); }
+        .step-description { color: var(--gray-600); line-height: 1.7; font-size: 0.875rem; }
+        @media (min-width: 640px) { .step-description { font-size: 0.9rem; } }
+        .cta-banner { margin-top: 2.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 1.25rem; padding: 2rem 1.5rem; text-align: center; color: var(--white); position: relative; overflow: hidden; }
+        @media (min-width: 640px) { .cta-banner { margin-top: 3rem; padding: 2.5rem; border-radius: 1.5rem; } }
+        @media (min-width: 1024px) { .cta-banner { padding: 3rem; } }
+        .cta-banner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); animation: rotate 30s linear infinite; }
+        .cta-banner h3 { font-size: 1.375rem; font-weight: 700; margin-bottom: 0.75rem; position: relative; z-index: 1; }
+        @media (min-width: 640px) { .cta-banner h3 { font-size: 1.75rem; margin-bottom: 1rem; } }
+        .cta-banner p { opacity: 0.95; margin-bottom: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto; font-size: 0.9rem; line-height: 1.7; position: relative; z-index: 1; }
+        @media (min-width: 640px) { .cta-banner p { font-size: 1rem; margin-bottom: 1.75rem; } }
+
+        /* Benefits */
+        .stats-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 2.5rem; }
+        @media (min-width: 640px) { .stats-row { grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 3rem; } }
+        @media (min-width: 1024px) { .stats-row { gap: 1.5rem; margin-bottom: 4rem; } }
+        .stat-card { background: linear-gradient(135deg, var(--white) 0%, var(--gray-50) 100%); border-radius: 1rem; padding: 1.25rem 0.75rem; border: 1px solid var(--gray-100); text-align: center; transition: all 0.4s; }
+        @media (min-width: 640px) { .stat-card { padding: 1.5rem 1rem; border-radius: 1.25rem; } }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); border-color: var(--primary); }
+        .stat-icon { width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, #F0F9FF, #E0F2FE); border-radius: 0.625rem; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1rem; margin: 0 auto 0.75rem; transition: transform 0.3s; }
+        @media (min-width: 640px) { .stat-icon { width: 3rem; height: 3rem; font-size: 1.25rem; margin-bottom: 1rem; } }
+        .stat-card:hover .stat-icon { transform: scale(1.1); }
+        .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 0.25rem; }
+        @media (min-width: 640px) { .stat-value { font-size: 1.875rem; } }
+        .stat-label { font-size: 0.7rem; color: var(--gray-600); line-height: 1.4; }
+        @media (min-width: 640px) { .stat-label { font-size: 0.8rem; } }
+        .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 1024px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; } }
+        .benefit-card { border-radius: 1.25rem; padding: 1.5rem; border: 1px solid; transition: all 0.4s; }
+        @media (min-width: 640px) { .benefit-card { padding: 2rem; border-radius: 1.5rem; } }
+        .benefit-card.patient { background: linear-gradient(135deg, #F0F9FF 0%, var(--white) 100%); border-color: #BAE6FD; }
+        .benefit-card.clinic { background: linear-gradient(135deg, #ECFDF5 0%, var(--white) 100%); border-color: #A7F3D0; }
+        .benefit-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); }
+        .benefit-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .benefit-icon { width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.25rem; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); }
+        @media (min-width: 640px) { .benefit-icon { width: 3rem; height: 3rem; font-size: 1.5rem; } }
+        .benefit-icon.sky { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); }
+        .benefit-icon.emerald { background: linear-gradient(135deg, var(--secondary) 0%, #34D399 100%); }
+        .benefit-header h3 { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); }
+        @media (min-width: 640px) { .benefit-header h3 { font-size: 1.5rem; } }
+        .benefit-item { display: flex; gap: 0.875rem; margin-bottom: 1.25rem; }
+        .benefit-item:last-child { margin-bottom: 0; }
+        .benefit-item-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.625rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.3s; font-size: 0.875rem; }
+        @media (min-width: 640px) { .benefit-item-icon { width: 2.5rem; height: 2.5rem; font-size: 1rem; } }
+        .benefit-card.patient .benefit-item-icon { background: #F0F9FF; color: var(--primary); }
+        .benefit-card.clinic .benefit-item-icon { background: #ECFDF5; color: var(--secondary); }
+        .benefit-item:hover .benefit-item-icon { color: var(--white); }
+        .benefit-card.patient .benefit-item:hover .benefit-item-icon { background: var(--primary); }
+        .benefit-card.clinic .benefit-item:hover .benefit-item-icon { background: var(--secondary); }
+        .benefit-item h4 { font-size: 1rem; font-weight: 600; color: var(--gray-900); margin-bottom: 0.25rem; }
+        @media (min-width: 640px) { .benefit-item h4 { font-size: 1.125rem; } }
+        .benefit-item p { font-size: 0.8rem; color: var(--gray-600); line-height: 1.6; }
+        @media (min-width: 640px) { .benefit-item p { font-size: 0.875rem; } }
+        .quote-section { margin-top: 2.5rem; text-align: center; padding: 2rem 1rem; background: linear-gradient(135deg, var(--gray-50), var(--white)); border-radius: 1.25rem; border: 1px solid var(--gray-100); }
+        @media (min-width: 640px) { .quote-section { margin-top: 3rem; padding: 2.5rem; border-radius: 1.5rem; } }
+        .quote-section blockquote { font-size: 1.25rem; font-weight: 800; color: var(--gray-900); margin-bottom: 0.75rem; line-height: 1.5; }
+        @media (min-width: 640px) { .quote-section blockquote { font-size: 1.75rem; margin-bottom: 1rem; } }
+        .quote-section blockquote span { color: var(--primary); }
+        .quote-section p { color: var(--gray-600); font-size: 0.9rem; }
+        @media (min-width: 640px) { .quote-section p { font-size: 1rem; } }
+
+        /* Pricing */
+        .pricing { background: linear-gradient(180deg, var(--gray-50) 0%, var(--white) 50%, var(--gray-50) 100%); position: relative; }
+        .pricing-toggle { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        @media (min-width: 640px) { .pricing-toggle { gap: 1rem; margin-bottom: 2.5rem; } }
+        .pricing-toggle span { font-size: 0.875rem; font-weight: 600; }
+        .toggle-switch { position: relative; width: 3rem; height: 1.75rem; background: var(--gray-200); border-radius: 9999px; cursor: pointer; transition: background 0.3s; }
+        @media (min-width: 640px) { .toggle-switch { width: 3.5rem; height: 2rem; } }
+        .toggle-switch.active { background: var(--primary); }
+        .toggle-switch::after { content: ''; position: absolute; top: 0.2rem; right: 0.2rem; width: 1.35rem; height: 1.35rem; background: var(--white); border-radius: 50%; transition: transform 0.3s; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+        @media (min-width: 640px) { .toggle-switch::after { width: 1.6rem; height: 1.6rem; top: 0.2rem; right: 0.2rem; } }
+        .toggle-switch.active::after { transform: translateX(-1.25rem); }
+        @media (min-width: 640px) { .toggle-switch.active::after { transform: translateX(-1.5rem); } }
+        .save-badge { padding: 0.25rem 0.625rem; background: linear-gradient(135deg, #ECFDF5, #D1FAE5); color: #047857; border-radius: 9999px; font-size: 0.7rem; font-weight: 700; }
+        @media (min-width: 640px) { .save-badge { padding: 0.375rem 0.875rem; font-size: 0.75rem; } }
+        .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+        @media (min-width: 768px) { .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; } }
+        .pricing-card { background: var(--white); border-radius: 1.25rem; padding: 1.5rem; border: 1px solid var(--gray-100); position: relative; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        @media (min-width: 640px) { .pricing-card { padding: 2rem; border-radius: 1.5rem; } }
+        .pricing-card:hover { box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1); transform: translateY(-5px); }
+        .pricing-card.popular { border-color: var(--primary); box-shadow: 0 10px 40px rgba(14, 165, 233, 0.15); }
+        @media (min-width: 768px) { .pricing-card.popular { transform: scale(1.03); } .pricing-card.popular:hover { transform: scale(1.03) translateY(-5px); } }
+        .popular-badge { position: absolute; top: -0.75rem; left: 50%; transform: translateX(-50%); padding: 0.375rem 1rem; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: var(--white); border-radius: 9999px; font-size: 0.75rem; font-weight: 700; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); }
+        @media (min-width: 640px) { .popular-badge { padding: 0.5rem 1.5rem; font-size: 0.8rem; top: -1rem; } }
+        .pricing-header { text-align: center; margin-bottom: 1.5rem; }
+        .pricing-icon { width: 3rem; height: 3rem; border-radius: 0.875rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--white); font-size: 1.25rem; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); }
+        @media (min-width: 640px) { .pricing-icon { width: 3.5rem; height: 3.5rem; font-size: 1.5rem; margin-bottom: 1.25rem; } }
+        .pricing-icon.slate { background: linear-gradient(135deg, var(--gray-500) 0%, var(--gray-400) 100%); }
+        .pricing-icon.sky { background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
+        .pricing-icon.purple { background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%); }
+        .pricing-header h3 { font-size: 1.125rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.25rem; }
+        @media (min-width: 640px) { .pricing-header h3 { font-size: 1.25rem; } }
+        .pricing-header p { font-size: 0.8rem; color: var(--gray-500); }
+        @media (min-width: 640px) { .pricing-header p { font-size: 0.875rem; } }
+        .pricing-price { text-align: center; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--gray-100); }
+        .pricing-price-value { font-size: 2rem; font-weight: 800; color: var(--gray-900); line-height: 1; }
+        @media (min-width: 640px) { .pricing-price-value { font-size: 2.5rem; } }
+        .pricing-price-note { font-size: 0.8rem; color: var(--gray-500); margin-top: 0.25rem; }
+        @media (min-width: 640px) { .pricing-price-note { font-size: 0.875rem; } }
+        .pricing-features { margin-bottom: 1.5rem; }
+        .pricing-feature { display: flex; align-items: flex-start; gap: 0.625rem; margin-bottom: 0.75rem; }
+        .pricing-feature-icon { width: 1.125rem; height: 1.125rem; background: #ECFDF5; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 0.6rem; flex-shrink: 0; margin-top: 0.125rem; }
+        @media (min-width: 640px) { .pricing-feature-icon { width: 1.25rem; height: 1.25rem; font-size: 0.65rem; } }
+        .pricing-feature span { font-size: 0.8rem; color: var(--gray-600); line-height: 1.5; }
+        @media (min-width: 640px) { .pricing-feature span { font-size: 0.875rem; } }
+        .pricing-btn { width: 100%; justify-content: center; border-radius: 0.75rem; padding: 0.875rem; font-size: 0.9rem; }
+        @media (min-width: 640px) { .pricing-btn { padding: 1rem; font-size: 0.95rem; } }
+        .pricing-btn.primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: var(--white); }
+        .pricing-btn.primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(14, 165, 233, 0.35); }
+        .pricing-btn.secondary { background: var(--gray-100); color: var(--gray-700); }
+        .pricing-btn.secondary:hover { background: var(--gray-200); }
+        .pricing-included { margin-top: 2.5rem; background: var(--white); border-radius: 1.25rem; padding: 1.5rem; border: 1px solid var(--gray-100); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05); }
+        @media (min-width: 640px) { .pricing-included { margin-top: 3rem; padding: 2rem; border-radius: 1.5rem; } }
+        @media (min-width: 1024px) { .pricing-included { padding: 2.5rem; } }
+        .pricing-included h3 { text-align: center; font-size: 1.25rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.375rem; }
+        @media (min-width: 640px) { .pricing-included h3 { font-size: 1.5rem; } }
+        .pricing-included > p { text-align: center; color: var(--gray-600); margin-bottom: 1.5rem; font-size: 0.875rem; }
+        @media (min-width: 640px) { .pricing-included > p { margin-bottom: 2rem; font-size: 1rem; } }
+        .pricing-included-grid { display: grid; grid-template-columns: 1fr; gap: 0.625rem; }
+        @media (min-width: 640px) { .pricing-included-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .pricing-included-grid { grid-template-columns: repeat(5, 1fr); } }
+        .pricing-included-item { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem; background: var(--gray-50); border-radius: 0.625rem; transition: all 0.3s; }
+        .pricing-included-item:hover { background: #F0F9FF; }
+        .pricing-included-item i { color: var(--secondary); font-size: 0.875rem; }
+        .pricing-included-item span { font-size: 0.8rem; font-weight: 600; color: var(--gray-700); }
+        @media (min-width: 640px) { .pricing-included-item span { font-size: 0.875rem; } }
+
+        /* Testimonials */
+        .testimonial-card { background: linear-gradient(135deg, var(--white) 0%, var(--gray-50) 100%); border-radius: 1.25rem; padding: 1.5rem; border: 1px solid var(--gray-100); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05); position: relative; max-width: 800px; margin: 0 auto; }
+        @media (min-width: 640px) { .testimonial-card { padding: 2rem; border-radius: 1.5rem; } }
+        @media (min-width: 1024px) { .testimonial-card { padding: 2.5rem; } }
+        .testimonial-quote-icon { position: absolute; top: -1rem; right: 1.5rem; width: 2.5rem; height: 2.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1rem; box-shadow: 0 8px 25px rgba(14, 165, 233, 0.3); }
+        @media (min-width: 640px) { .testimonial-quote-icon { width: 3rem; height: 3rem; font-size: 1.25rem; top: -1.25rem; right: 2rem; } }
+        .testimonial-rating { display: flex; gap: 0.25rem; margin-bottom: 1rem; }
+        @media (min-width: 640px) { .testimonial-rating { margin-bottom: 1.25rem; } }
+        .testimonial-rating i { color: #FBBF24; font-size: 0.875rem; }
+        @media (min-width: 640px) { .testimonial-rating i { font-size: 1rem; } }
+        .testimonial-content { font-size: 0.95rem; color: var(--gray-700); line-height: 1.8; margin-bottom: 1.5rem; }
+        @media (min-width: 640px) { .testimonial-content { font-size: 1.125rem; margin-bottom: 1.75rem; } }
+        .testimonial-author { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--gray-100); }
+        @media (min-width: 640px) { .testimonial-author { gap: 1rem; margin-bottom: 1.75rem; padding-bottom: 1.75rem; } }
+        .testimonial-author img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; border: 2px solid #F0F9FF; }
+        @media (min-width: 640px) { .testimonial-author img { width: 3.5rem; height: 3.5rem; } }
+        .testimonial-author h4 { font-weight: 700; color: var(--gray-900); font-size: 0.95rem; }
+        @media (min-width: 640px) { .testimonial-author h4 { font-size: 1.1rem; } }
+        .testimonial-author p { font-size: 0.8rem; color: var(--gray-500); }
+        @media (min-width: 640px) { .testimonial-author p { font-size: 0.875rem; } }
+        .testimonial-nav { display: flex; align-items: center; justify-content: space-between; }
+        .testimonial-dots { display: flex; gap: 0.375rem; }
+        .testimonial-dot { width: 0.5rem; height: 0.5rem; background: var(--gray-300); border-radius: 9999px; cursor: pointer; transition: all 0.3s; border: none; padding: 0; }
+        .testimonial-dot.active { width: 1.5rem; background: var(--primary); }
+        .testimonial-arrows { display: flex; gap: 0.5rem; }
+        .testimonial-arrow { width: 2.25rem; height: 2.25rem; border: 1px solid var(--gray-200); border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; color: var(--gray-600); font-size: 0.875rem; }
+        @media (min-width: 640px) { .testimonial-arrow { width: 2.5rem; height: 2.5rem; font-size: 1rem; } }
+        .testimonial-arrow:hover { background: #F0F9FF; border-color: #BAE6FD; color: var(--primary); }
+        .trust-badges { margin-top: 2.5rem; text-align: center; }
+        @media (min-width: 640px) { .trust-badges { margin-top: 3rem; } }
+        .trust-badges p { color: var(--gray-500); margin-bottom: 1rem; font-size: 0.875rem; }
+        .trust-badges-list { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; opacity: 0.5; }
+        @media (min-width: 640px) { .trust-badges-list { gap: 1.5rem; } }
+        .trust-badge { font-size: 1rem; font-weight: 700; color: var(--gray-400); }
+        @media (min-width: 640px) { .trust-badge { font-size: 1.25rem; } }
+
+        /* CTA Section */
+        .cta { background: linear-gradient(135deg, var(--gray-900) 0%, #1E293B 50%, #0F172A 100%); position: relative; overflow: hidden; }
+        .cta-bg-pattern { position: absolute; inset: 0; opacity: 0.05; background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px; }
+        .cta-bg-orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.25; }
+        .cta-bg-orb-1 { width: 300px; height: 300px; background: var(--primary); top: -100px; left: 20%; }
+        @media (min-width: 768px) { .cta-bg-orb-1 { width: 400px; height: 400px; } }
+        .cta-bg-orb-2 { width: 250px; height: 250px; background: var(--secondary); bottom: -100px; right: 20%; }
+        @media (min-width: 768px) { .cta-bg-orb-2 { width: 350px; height: 350px; } }
+        .cta-content { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+        @media (min-width: 1024px) { .cta-content { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+        .cta-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 9999px; color: var(--white); font-size: 0.8rem; margin-bottom: 1rem; }
+        @media (min-width: 640px) { .cta-badge { padding: 0.625rem 1.25rem; font-size: 0.875rem; margin-bottom: 1.25rem; } }
+        .cta-badge i { color: var(--primary-light); }
+        .cta-title { font-size: 1.625rem; font-weight: 800; color: var(--white); margin-bottom: 1rem; line-height: 1.3; }
+        @media (min-width: 640px) { .cta-title { font-size: 2rem; margin-bottom: 1.25rem; } }
+        @media (min-width: 1024px) { .cta-title { font-size: 2.5rem; } }
+        .cta-title span { color: var(--primary-light); }
+        .cta-description { color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.5rem; }
+        @media (min-width: 640px) { .cta-description { font-size: 1.1rem; margin-bottom: 1.75rem; } }
+        .cta-benefits { margin-bottom: 1.5rem; }
+        @media (min-width: 640px) { .cta-benefits { margin-bottom: 1.75rem; } }
+        .cta-benefit { display: flex; align-items: center; gap: 0.625rem; margin-bottom: 0.625rem; color: rgba(255, 255, 255, 0.85); font-size: 0.875rem; }
+        @media (min-width: 640px) { .cta-benefit { font-size: 0.95rem; margin-bottom: 0.75rem; } }
+        .cta-benefit-icon { width: 1.125rem; height: 1.125rem; background: rgba(34, 197, 94, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #4ADE80; font-size: 0.5rem; flex-shrink: 0; }
+        @media (min-width: 640px) { .cta-benefit-icon { width: 1.25rem; height: 1.25rem; } }
+        .cta-buttons { display: flex; flex-direction: column; gap: 0.75rem; }
+        @media (min-width: 640px) { .cta-buttons { flex-direction: row; gap: 1rem; } }
+        .cta-form-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border-radius: 1.25rem; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+        @media (min-width: 640px) { .cta-form-card { padding: 2rem; border-radius: 1.5rem; } }
+        .cta-form-header { text-align: center; margin-bottom: 1.5rem; }
+        .cta-form-icon { width: 3.5rem; height: 3.5rem; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); border-radius: 1rem; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.25rem; margin: 0 auto 1rem; box-shadow: 0 10px 30px rgba(14, 165, 233, 0.3); }
+        @media (min-width: 640px) { .cta-form-icon { width: 4rem; height: 4rem; font-size: 1.5rem; } }
+        .cta-form-header h3 { font-size: 1.25rem; font-weight: 700; color: var(--white); margin-bottom: 0.375rem; }
+        @media (min-width: 640px) { .cta-form-header h3 { font-size: 1.5rem; } }
+        .cta-form-header p { color: rgba(255, 255, 255, 0.6); font-size: 0.875rem; }
+        .form-group { margin-bottom: 0.875rem; }
+        @media (min-width: 640px) { .form-group { margin-bottom: 1rem; } }
+        .form-row { display: grid; grid-template-columns: 1fr; gap: 0.875rem; }
+        @media (min-width: 640px) { .form-row { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+        .form-label { display: block; font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); margin-bottom: 0.375rem; }
+        @media (min-width: 640px) { .form-label { font-size: 0.875rem; margin-bottom: 0.5rem; } }
+        .form-input { width: 100%; padding: 0.75rem 1rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.625rem; color: var(--white); font-size: 0.9rem; transition: all 0.3s; }
+        @media (min-width: 640px) { .form-input { padding: 0.875rem 1rem; font-size: 1rem; } }
+        .form-input::placeholder { color: rgba(255, 255, 255, 0.3); }
+        .form-input:focus { outline: none; border-color: var(--primary); background: rgba(255, 255, 255, 0.08); }
+        textarea.form-input { resize: none; min-height: 80px; }
+        @media (min-width: 640px) { textarea.form-input { min-height: 100px; } }
+        .form-btn { width: 100%; justify-content: center; margin-top: 0.5rem; }
+        @media (min-width: 640px) { .form-btn { margin-top: 0.75rem; } }
+
+        /* Footer */
+        .footer { background: var(--gray-900); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .footer-content { display: grid; grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 0; }
+        @media (min-width: 640px) { .footer-content { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; padding: 3rem 0; } }
+        @media (min-width: 1024px) { .footer-content { grid-template-columns: 2fr repeat(3, 1fr); gap: 3rem; padding: 4rem 0; } }
+        .footer-brand { max-width: 100%; }
+        @media (min-width: 1024px) { .footer-brand { max-width: 300px; } }
+        .footer-brand .logo { margin-bottom: 1rem; }
+        @media (min-width: 640px) { .footer-brand .logo { margin-bottom: 1.25rem; } }
+        .footer-brand p { color: rgba(255, 255, 255, 0.6); line-height: 1.8; margin-bottom: 1.25rem; font-size: 0.875rem; }
+        @media (min-width: 640px) { .footer-brand p { font-size: 0.95rem; margin-bottom: 1.5rem; } }
+        .footer-contact { display: flex; flex-direction: column; gap: 0.625rem; }
+        .footer-contact-item { display: flex; align-items: center; gap: 0.625rem; color: rgba(255, 255, 255, 0.6); font-size: 0.8rem; }
+        @media (min-width: 640px) { .footer-contact-item { gap: 0.75rem; font-size: 0.875rem; } }
+        .footer-contact-item i { color: var(--primary-light); width: 1rem; font-size: 0.875rem; }
+        .footer-links h4 { color: var(--white); font-weight: 600; margin-bottom: 1rem; font-size: 1rem; }
+        @media (min-width: 640px) { .footer-links h4 { margin-bottom: 1.25rem; font-size: 1.1rem; } }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 0.625rem; }
+        .footer-links a { color: rgba(255, 255, 255, 0.6); text-decoration: none; transition: all 0.3s; font-size: 0.8rem; }
+        @media (min-width: 640px) { .footer-links a { font-size: 0.875rem; } }
+        .footer-links a:hover { color: var(--primary-light); padding-right: 0.25rem; }
+        .footer-bottom { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        @media (min-width: 640px) { .footer-bottom { flex-direction: row; gap: 1.5rem; padding: 2rem 0; } }
+        .footer-bottom p { color: rgba(255, 255, 255, 0.4); font-size: 0.8rem; }
+        @media (min-width: 640px) { .footer-bottom p { font-size: 0.875rem; } }
+        .footer-social { display: flex; gap: 0.5rem; }
+        @media (min-width: 640px) { .footer-social { gap: 0.75rem; } }
+        .footer-social a { width: 2.25rem; height: 2.25rem; background: rgba(255, 255, 255, 0.05); border-radius: 0.625rem; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.6); text-decoration: none; transition: all 0.3s; font-size: 0.875rem; }
+        @media (min-width: 640px) { .footer-social a { width: 2.5rem; height: 2.5rem; font-size: 1rem; } }
+        .footer-social a:hover { background: rgba(14, 165, 233, 0.2); color: var(--primary-light); transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-content">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fas fa-stethoscope"></i></div>
+                <span class="logo-text">Smart<span>Clinic</span> AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">المميزات</a>
+                <a href="#how-it-works">كيف يعمل</a>
+                <a href="#benefits">الفوائد</a>
+                <a href="#pricing">التكلفة</a>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-ghost">تسجيل الدخول</button>
+                <button class="btn btn-primary">احجز عرضاً توضيحياً</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="container">
+                <a href="#features">المميزات</a>
+                <a href="#how-it-works">كيف يعمل</a>
+                <a href="#benefits">الفوائد</a>
+                <a href="#pricing">التكلفة</a>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-100);">
+                    <button class="btn btn-ghost" style="width: 100%; margin-bottom: 0.5rem;">تسجيل الدخول</button>
+                    <button class="btn btn-primary" style="width: 100%;">احجز عرضاً توضيحياً</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero gradient-hero medical-pattern">
+        <div class="hero-bg-orb hero-bg-orb-1"></div>
+        <div class="hero-bg-orb hero-bg-orb-2"></div>
+        <div class="hero-bg-orb hero-bg-orb-3"></div>
+
+        <div class="floating-element floating-badge floating-badge-1 whatsapp"><i class="fab fa-whatsapp"></i><span>واتساب</span></div>
+        <div class="floating-element floating-badge floating-badge-2 calendar"><i class="far fa-calendar-check"></i><span>مواعيد</span></div>
+        <div class="floating-element floating-badge floating-badge-3 shield"><i class="fas fa-shield-alt"></i><span>أمان</span></div>
+        <div class="floating-element floating-badge floating-badge-4 bolt"><i class="fas fa-bolt"></i><span>سرعة</span></div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge reveal">
+                        <span class="hero-badge-dot"></span>
+                        <span>نظام ذكي مفتوح المصدر للعيادات</span>
+                    </div>
+                    <h1 class="hero-title reveal">
+                        مساعدة كل مريض على
+                        <span class="text-gradient">الحصول على الرعاية الصحية</span>
+                        <span style="color: var(--primary);">في الوقت المناسب</span>
+                    </h1>
+                    <p class="hero-description reveal">
+                        SmartClinic AI يربط بين المريض والرعاية المناسبة بأسرع وقت ممكن. 
+                        بوت ذكي يدعم الواتساب، الإنستغرام، الفيسبوك ماسنجر والمزيد – 
+                        كل ذلك في صندوق وارد موحد واحد.
+                    </p>
+                    <div class="hero-buttons reveal">
+                        <button class="btn btn-primary btn-large">
+                            احجز عرضاً توضيحياً مجانياً
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <button class="btn btn-outline btn-large">تعرف على التكلفة</button>
+                    </div>
+                    <div class="hero-stats reveal">
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">80-90%</div>
+                            <div class="hero-stat-label">ردود تلقائية</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">60-80%</div>
+                            <div class="hero-stat-label">تخفيف العبء</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">25-60%</div>
+                            <div class="hero-stat-label">زيادة حجوزات</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-preview reveal">
+                    <div class="dashboard-card">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">
+                                <div class="dashboard-icon"><i class="fas fa-comments"></i></div>
+                                <div class="dashboard-title-text">
+                                    <h3>صندوق الوارد الموحد</h3>
+                                    <p>جميع القنوات في مكان واحد</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-status">
+                                <span class="status-dot"></span>
+                                <span>متصل</span>
+                            </div>
+                        </div>
+                        <div class="platform-tabs">
+                            <button class="platform-tab active">واتساب<span class="platform-tab-count">12</span></button>
+                            <button class="platform-tab">إنستغرام<span class="platform-tab-count">5</span></button>
+                            <button class="platform-tab">ماسنجر<span class="platform-tab-count">3</span></button>
+                            <button class="platform-tab">تيليغرام<span class="platform-tab-count">2</span></button>
+                        </div>
+                        <div class="chat-messages">
+                            <div class="chat-message">
+                                <div class="chat-avatar ai"><i class="fas fa-bolt"></i></div>
+                                <div class="chat-bubble ai">
+                                    <p>مرحباً! أنا مساعد SmartClinic AI. كيف يمكنني مساعدتك اليوم؟</p>
+                                    <span class="chat-bubble-time">الآن</span>
+                                </div>
+                            </div>
+                            <div class="chat-message user">
+                                <div class="chat-avatar user">م</div>
+                                <div class="chat-bubble user">
+                                    <p>هل يتوفر موعد للدكتور أحمد غداً؟ وأريد معرفة تكلفة الكشف</p>
+                                    <span class="chat-bubble-time">الآن</span>
+                                </div>
+                            </div>
+                            <div class="chat-message">
+                                <div class="chat-avatar ai"><i class="fas fa-bolt"></i></div>
+                                <div class="chat-bubble ai">
+                                    <p>نعم، يتوفر موعد غداً في الأوقات التالية:</p>
+                                    <div class="chat-tags">
+                                        <span class="chat-tag">9:00 ص</span>
+                                        <span class="chat-tag">11:30 ص</span>
+                                        <span class="chat-tag">2:00 م</span>
+                                        <span class="chat-tag">4:30 م</span>
+                                    </div>
+                                    <p style="margin-top: 0.5rem;">تكلفة الكشف: <strong style="color: var(--primary);">150 ريال</strong></p>
+                                    <span class="chat-bubble-time">الآن</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <p class="quick-actions-title">إجراءات سريعة</p>
+                            <div class="quick-actions-buttons">
+                                <button class="quick-action-btn">حجز موعد</button>
+                                <button class="quick-action-btn">الأسعار</button>
+                                <button class="quick-action-btn">التأمين</button>
+                                <button class="quick-action-btn">التخصصات</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="response-badge">
+                        <div class="response-badge-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="response-badge-text">
+                            <p>تم الرد خلال</p>
+                            <span>3 ثوانٍ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-separator">
+            <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0 50L48 45.7C96 41 192 33 288 33.3C384 33 480 41 576 50C672 59 768 67 864 66.7C960 67 1056 59 1152 50C1248 41 1344 33 1392 28.3L1440 24V100H1392C1344 100 1248 100 1152 100C1056 100 960 100 864 100C768 100 672 100 576 100C480 100 384 100 288 100C192 100 96 100 48 100H0V50Z" fill="white"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge blue reveal">
+                    <i class="fas fa-sparkles"></i>
+                    <span>المميزات الرئيسية</span>
+                </div>
+                <h2 class="section-title reveal">
+                    ماذا يقدم <span class="text-gradient">SmartClinic AI</span> للمريض ولعيادتك؟
+                </h2>
+                <p class="section-description reveal">
+                    نظام متكامل يجمع بين الذكاء الاصطناعي والرعاية الصحية لتقديم تجربة 
+                    استثنائية للمرضى وتحسين كفاءة العيادة
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon blue"><i class="fas fa-comments"></i></div>
+                    <h3 class="feature-title">صندوق وارد موحد</h3>
+                    <p class="feature-description">اجمع كل الرسائل من الواتساب، الإنستغرام، الفيسبوك ماسنجر، والتيليغرام في مكان واحد سهل الإدارة</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon green"><i class="fas fa-brain"></i></div>
+                    <h3 class="feature-title">بوت ذكي متقدم</h3>
+                    <p class="feature-description">مدعوم بنظام RAG يُرد فوراً وبدقة عالية على 80-90% من الاستفسارات تلقائياً</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon amber"><i class="fas fa-calendar-check"></i></div>
+                    <h3 class="feature-title">حجز مواعيد ذكي</h3>
+                    <p class="feature-description">يسأل عن الأعراض ليقترح الموعد الأنسب، ويرسل تأكيداً وتذكيراً تلقائياً</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon purple"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="feature-title">تخفيف العبء</h3>
+                    <p class="feature-description">يخفف العبء عن فريق الاستقبال بنسبة 60-80% للتركيز على الحالات المعقدة</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon pink"><i class="fas fa-shield-alt"></i></div>
+                    <h3 class="feature-title">معلومات دقيقة</h3>
+                    <p class="feature-description">يستند إلى معلومات عيادتك الحديثة والمحدثة: الأسعار، التخصصات، والتأمين</p>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon cyan"><i class="fas fa-clock"></i></div>
+                    <h3 class="feature-title">رد فوري 24/7</h3>
+                    <p class="feature-description">استجابة فورية في أي وقت تواصل مع المرضى حتى خارج أوقات العمل</p>
+                </div>
+            </div>
+
+            <div class="additional-features reveal">
+                <div class="additional-features-title">
+                    <h3>مميزات إضافية</h3>
+                    <p>كل ما تحتاجه لتحسين تجربة المريض</p>
+                </div>
+                <div class="additional-features-grid">
+                    <div class="additional-feature">
+                        <div class="additional-feature-icon"><i class="fas fa-magic"></i></div>
+                        <span>تقنيات علاجية</span>
+                    </div>
+                    <div class="additional-feature">
+                        <div class="additional-feature-icon"><i class="fas fa-bolt"></i></div>
+                        <span>تكامل سريع</span>
+                    </div>
+                    <div class="additional-feature">
+                        <div class="additional-feature-icon"><i class="fas fa-users"></i></div>
+                        <span>إدارة المرضى</span>
+                    </div>
+                    <div class="additional-feature">
+                        <div class="additional-feature-icon"><i class="fas fa-chart-bar"></i></div>
+                        <span>تقارير وتحليلات</span>
+                    </div>
+                    <div class="additional-feature">
+                        <div class="additional-feature-icon"><i class="fas fa-bell"></i></div>
+                        <span>تنبيهات</span>
+                    </div>
+                    <div class="additional-feature">
+                        <div class="additional-feature-icon"><i class="fas fa-globe"></i></div>
+                        <span>دعم متعدد اللغات</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="section-padding how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge reveal">
+                    <span>كيف يعمل</span>
+                </div>
+                <h2 class="section-title reveal">
+                    رحلة المريض من الاستفسار <span class="text-gradient">إلى الحجز</span>
+                </h2>
+                <p class="section-description reveal">
+                    نظام بسيط وفعال يضمن وصول المريض إلى الرعاية المناسبة في أسرع وقت ممكن
+                </p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card reveal">
+                    <div class="step-number">01</div>
+                    <div class="step-icon sky"><i class="fas fa-comments"></i></div>
+                    <h3 class="step-title">التواصل من أي قناة</h3>
+                    <p class="step-description">يرسل المريض رسالة عبر الواتساب، الإنستغرام، الفيسبوك ماسنجر، أو التيليغرام</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">02</div>
+                    <div class="step-icon emerald"><i class="fas fa-brain"></i></div>
+                    <h3 class="step-title">الذكاء الاصطناعي يحلل</h3>
+                    <p class="step-description">يبدأ البوت الذكي في تحليل الاستفسار والإجابة بدقة عالية خلال ثوانٍ</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">03</div>
+                    <div class="step-icon amber"><i class="fas fa-calendar-check"></i></div>
+                    <h3 class="step-title">حجز الموعد المناسب</h3>
+                    <p class="step-description">يقترح الموعد الأنسب ويؤكد الحجز مع إرسال تذكير تلقائي</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">04</div>
+                    <div class="step-icon purple"><i class="fas fa-check-circle"></i></div>
+                    <h3 class="step-title">متابعة شخصية</h3>
+                    <p class="step-description">تحويل الحالات المعقدة لفريق الاستقبال للمتابعة الشخصية</p>
+                </div>
+            </div>
+
+            <div class="cta-banner reveal">
+                <h3>جاهز لتحويل تجربة مرضاك؟</h3>
+                <p>احجز عرضاً توضيحياً مجانياً لمدة 15-20 دقيقة وشاهد كيف يمكن لـ SmartClinic AI أن يُحدث فرقاً</p>
+                <button class="btn btn-white btn-large">
+                    احجز عرضاً توضيحياً مجانياً
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge green reveal">
+                    <i class="fas fa-star"></i>
+                    <span>النتائج المتوقعة</span>
+                </div>
+                <h2 class="section-title reveal">
+                    فوائد <span class="text-gradient">SmartClinic AI</span>
+                </h2>
+                <p class="section-description reveal">
+                    نتائج ملموسة للمرضى ولعيادتك – رضا أعلى، كفاءة أفضل، ونمو مستدام
+                </p>
+            </div>
+
+            <div class="stats-row reveal">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="stat-value">80-90%</div>
+                    <div class="stat-label">ردود تلقائية</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                    <div class="stat-value">60-80%</div>
+                    <div class="stat-label">تخفيف العبء</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="stat-value">25-60%</div>
+                    <div class="stat-label">زيادة حجوزات</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-value">3 ثوانٍ</div>
+                    <div class="stat-label">متوسط الرد</div>
+                </div>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card patient reveal">
+                    <div class="benefit-header">
+                        <div class="benefit-icon sky"><i class="fas fa-heart"></i></div>
+                        <h3>للمريض</h3>
+                    </div>
+                    <div class="benefit-list">
+                        <div class="benefit-item">
+                            <div class="benefit-item-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4>إجابات فورية</h4>
+                                <p>احصل على إجابات فورية تساعدك على اكتشاف العلاج الأمثل</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-item-icon"><i class="fas fa-calendar-check"></i></div>
+                            <div>
+                                <h4>حجز سريع</h4>
+                                <p>حجز موعد سريع ومناسب، ابدأ رحلة الشفاء دون تأخير</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-item-icon"><i class="fas fa-heart"></i></div>
+                            <div>
+                                <h4>ثقة وراحة</h4>
+                                <p>شعور بالثقة: "هذه العيادة تفهم احتياجي الصحي"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="benefit-card clinic reveal">
+                    <div class="benefit-header">
+                        <div class="benefit-icon emerald"><i class="fas fa-award"></i></div>
+                        <h3>للعيادة</h3>
+                    </div>
+                    <div class="benefit-list">
+                        <div class="benefit-item">
+                            <div class="benefit-item-icon"><i class="fas fa-users"></i></div>
+                            <div>
+                                <h4>مرضى أكثر</h4>
+                                <p>مرضى أكثر يصلون في الوقت المناسب للاستفادة من خدماتك</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-item-icon"><i class="fas fa-chart-line"></i></div>
+                            <div>
+                                <h4>زيادة الحجوزات</h4>
+                                <p>زيادة في الحجوزات والمتابعة الفعالة</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-item-icon"><i class="fas fa-award"></i></div>
+                            <div>
+                                <h4>سمعة أقوى</h4>
+                                <p>سمعة أقوى كمركز طبي حديث ومتجاوب</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-section reveal">
+                <blockquote>
+                    <span>"</span>
+                    لا تدع المريض ينتظر... ساعده على الشفاء اليوم
+                    <span>"</span>
+                </blockquote>
+                <p>معاً، نجعل كل استفسار خطوة نحو الشفاء... وليس عقبة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-padding pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge reveal">
+                    <span>التكلفة الشفافة</span>
+                </div>
+                <h2 class="section-title reveal">
+                    تسعير <span class="text-gradient">شفاف 100%</span>
+                </h2>
+                <p class="section-description reveal">
+                    لا اشتراكات شهرية باهظة – فقط رسوم API الرسمية + سيرفر بسيط
+                </p>
+
+                <div class="pricing-toggle reveal">
+                    <span id="monthlyLabel">شهري</span>
+                    <div class="toggle-switch active" id="pricingToggle"></div>
+                    <span id="yearlyLabel" style="color: var(--gray-900);">سنوي</span>
+                    <span class="save-badge">وفّر 20%</span>
+                </div>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <div class="pricing-header">
+                        <div class="pricing-icon slate"><i class="fas fa-bolt"></i></div>
+                        <h3>البداية</h3>
+                        <p>مثالي للعيادات الصغيرة</p>
+                    </div>
+                    <div class="pricing-price">
+                        <div class="pricing-price-note">ادفع حسب الاستخدام</div>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>صندوق وارد موحد</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>واتساب + إنستغرام</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>ردود آلية أساسية</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>حجز مواعيد بسيط</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>دعم فني عبر البريد</span></div>
+                    </div>
+                    <button class="btn pricing-btn secondary">ابدأ مجاناً</button>
+                </div>
+
+                <div class="pricing-card popular reveal">
+                    <div class="popular-badge">الأكثر شيوعاً</div>
+                    <div class="pricing-header">
+                        <div class="pricing-icon sky"><i class="fas fa-sparkles"></i></div>
+                        <h3>الاحترافية</h3>
+                        <p>للعيادات المتنامية</p>
+                    </div>
+                    <div class="pricing-price">
+                        <div class="pricing-price-value" id="proPrice">249</div>
+                        <div class="pricing-price-note">ريال/شهر</div>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>كل مميزات البداية</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>جميع القنوات</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>بوت ذكي متقدم (RAG)</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>تقارير وتحليلات</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>تخصيص كامل</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>دعم فني أولوية</span></div>
+                    </div>
+                    <button class="btn pricing-btn primary">احجز عرضاً توضيحياً</button>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <div class="pricing-header">
+                        <div class="pricing-icon purple"><i class="fas fa-building"></i></div>
+                        <h3>المؤسسات</h3>
+                        <p>للمراكز الطبية الكبيرة</p>
+                    </div>
+                    <div class="pricing-price">
+                        <div class="pricing-price-note" style="font-size: 1.25rem; font-weight: 700; color: var(--gray-900);">تواصل معنا</div>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>كل مميزات الاحترافية</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>قنوات غير محدودة</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>API كامل</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>تكامل مع أنظمة EMR</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>مدير حساب مخصص</span></div>
+                        <div class="pricing-feature"><div class="pricing-feature-icon"><i class="fas fa-check"></i></div><span>اتفاقية SLA</span></div>
+                    </div>
+                    <button class="btn pricing-btn secondary">تواصل مع المبيعات</button>
+                </div>
+            </div>
+
+            <div class="pricing-included reveal">
+                <h3>كل الخطط تشمل</h3>
+                <p>بدون مفاجآت أو رسوم خفية</p>
+                <div class="pricing-included-grid">
+                    <div class="pricing-included-item"><i class="fas fa-check"></i><span>لا اشتراكات مخفية</span></div>
+                    <div class="pricing-included-item"><i class="fas fa-check"></i><span>رسوم API فقط</span></div>
+                    <div class="pricing-included-item"><i class="fas fa-check"></i><span>سيرفر بسيط</span></div>
+                    <div class="pricing-included-item"><i class="fas fa-check"></i><span>تحديثات مستمرة</span></div>
+                    <div class="pricing-included-item"><i class="fas fa-check"></i><span>دعم فني متواصل</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge amber reveal">
+                    <i class="fas fa-star"></i>
+                    <span>آراء العملاء</span>
+                </div>
+                <h2 class="section-title reveal">
+                    ماذا يقول <span class="text-gradient">عملاؤنا</span>
+                </h2>
+                <p class="section-description reveal">
+                    انضم إلى مئات العيادات والمراكز الطبية التي تثق بـ SmartClinic AI
+                </p>
+            </div>
+
+            <div class="testimonial-card reveal">
+                <div class="testimonial-quote-icon"><i class="fas fa-quote-right"></i></div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-content" id="testimonialContent">
+                    "منذ أن بدأنا باستخدام SmartClinic AI، زادت حجوزاتنا بنسبة 40%. المرضى يشعرون بالراحة لأنهم يحصلون على ردود فورية في أي وقت."
+                </p>
+                <div class="testimonial-author" id="testimonialAuthor">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop&crop=face" alt="د. أحمد محمد">
+                    <div>
+                        <h4>د. أحمد محمد</h4>
+                        <p>مدير عيادة الأمل الطبية</p>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <div class="testimonial-dots">
+                        <button class="testimonial-dot active" data-index="0"></button>
+                        <button class="testimonial-dot" data-index="1"></button>
+                        <button class="testimonial-dot" data-index="2"></button>
+                        <button class="testimonial-dot" data-index="3"></button>
+                    </div>
+                    <div class="testimonial-arrows">
+                        <button class="testimonial-arrow" id="prevTestimonial"><i class="fas fa-chevron-right"></i></button>
+                        <button class="testimonial-arrow" id="nextTestimonial"><i class="fas fa-chevron-left"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-badges reveal">
+                <p>يثق بنا</p>
+                <div class="trust-badges-list">
+                    <span class="trust-badge">عيادة الأمل</span>
+                    <span class="trust-badge">مركز الصحة</span>
+                    <span class="trust-badge">مستشفى المستقبل</span>
+                    <span class="trust-badge">عيادات النور</span>
+                    <span class="trust-badge">مركز الشفاء</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding cta">
+        <div class="cta-bg-pattern"></div>
+        <div class="cta-bg-orb cta-bg-orb-1"></div>
+        <div class="cta-bg-orb cta-bg-orb-2"></div>
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <div class="cta-badge reveal">
+                        <i class="fas fa-calendar"></i>
+                        <span>احجز موعدك الآن</span>
+                    </div>
+                    <h2 class="cta-title reveal">
+                        لا تدع المريض ينتظر...
+                        <span>ساعده على الشفاء اليوم</span>
+                    </h2>
+                    <p class="cta-description reveal">
+                        احجز عرضاً توضيحياً مجانياً لمدة 15-20 دقيقة، وشاهد كيف يمكن لـ SmartClinic AI أن يجعل الرعاية الصحية أقرب وأسرع
+                    </p>
+                    <div class="cta-benefits reveal">
+                        <div class="cta-benefit"><div class="cta-benefit-icon"><i class="fas fa-check"></i></div><span>عرض توضيحي مجاني 15-20 دقيقة</span></div>
+                        <div class="cta-benefit"><div class="cta-benefit-icon"><i class="fas fa-check"></i></div><span>شرح كامل للنظام ومميزاته</span></div>
+                        <div class="cta-benefit"><div class="cta-benefit-icon"><i class="fas fa-check"></i></div><span>إجابة على جميع استفساراتك</span></div>
+                        <div class="cta-benefit"><div class="cta-benefit-icon"><i class="fas fa-check"></i></div><span>تقدير التكلفة المناسبة</span></div>
+                    </div>
+                    <div class="cta-buttons reveal">
+                        <button class="btn btn-white btn-large">
+                            احجز عرضاً توضيحياً مجانياً
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <button class="btn btn-outline btn-large" style="color: white; border-color: rgba(255,255,255,0.3);">
+                            <i class="fas fa-phone"></i>
+                            تواصل معنا
+                        </button>
+                    </div>
+                </div>
+                <div class="cta-form-card reveal">
+                    <div class="cta-form-header">
+                        <div class="cta-form-icon"><i class="fas fa-clock"></i></div>
+                        <h3>جاهز للبدء؟</h3>
+                        <p>املأ النموذج وسنتواصل معك خلال 24 ساعة</p>
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">الاسم</label>
+                                <input type="text" class="form-input" placeholder="اسمك الكريم" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">رقم الهاتف</label>
+                                <input type="tel" class="form-input" placeholder="05xxxxxxxx" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">البريد الإلكتروني</label>
+                            <input type="email" class="form-input" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">اسم العيادة/المركز</label>
+                            <input type="text" class="form-input" placeholder="اسم المنشأة" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">رسالتك (اختياري)</label>
+                            <textarea class="form-input" placeholder="أخبرنا أكثر عن احتياجاتك..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary form-btn">
+                            إرسال الطلب
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"><i class="fas fa-stethoscope"></i></div>
+                        <span class="logo-text">Smart<span>Clinic</span> AI</span>
+                    </a>
+                    <p>نظام ذكي مفتوح المصدر يربط بين المريض والرعاية المناسبة بأسرع وقت ممكن.</p>
+                    <div class="footer-contact">
+                        <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@smartclinic.ai</span></div>
+                        <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+966 50 123 4567</span></div>
+                        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>الرياض، المملكة العربية السعودية</span></div>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>المنتج</h4>
+                    <ul>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#how-it-works">كيف يعمل</a></li>
+                        <li><a href="#pricing">التسعير</a></li>
+                        <li><a href="#">التحديثات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>الشركة</h4>
+                    <ul>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الوظائف</a></li>
+                        <li><a href="#">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>الموارد</h4>
+                    <ul>
+                        <li><a href="#">مركز المساعدة</a></li>
+                        <li><a href="#">التوثيق</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 SmartClinic AI. جميع الحقوق محفوظة.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) { navbar.classList.add('scrolled'); }
+            else { navbar.classList.remove('scrolled'); }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('active'); });
+
+        // Reveal animation on scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); } });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Pricing toggle
+        const pricingToggle = document.getElementById('pricingToggle');
+        const proPrice = document.getElementById('proPrice');
+        const monthlyLabel = document.getElementById('monthlyLabel');
+        const yearlyLabel = document.getElementById('yearlyLabel');
+        let isYearly = true;
+        pricingToggle.addEventListener('click', () => {
+            isYearly = !isYearly;
+            pricingToggle.classList.toggle('active');
+            proPrice.textContent = isYearly ? '249' : '299';
+            monthlyLabel.style.color = isYearly ? 'var(--gray-500)' : 'var(--gray-900)';
+            yearlyLabel.style.color = isYearly ? 'var(--gray-900)' : 'var(--gray-500)';
+        });
+
+        // Testimonials carousel
+        const testimonials = [
+            { content: '"منذ أن بدأنا باستخدام SmartClinic AI، زادت حجوزاتنا بنسبة 40%. المرضى يشعرون بالراحة لأنهم يحصلون على ردود فورية في أي وقت."', name: 'د. أحمد محمد', role: 'مدير عيادة الأمل الطبية', image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&h=100&fit=crop&crop=face' },
+            { content: '"النظام سهل الاستخدام وفعال جداً. المرضى يثنون على سرعة الرد والمعلومات الدقيقة التي يحصلون عليها."', name: 'د. سارة الخالد', role: 'طبيبة أسنان', image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&h=100&fit=crop&crop=face' },
+            { content: '"كنا نبحث عن حل يوفر لنا الوقت ويحسن تجربة المريض. SmartClinic AI قدم لنا ذلك وأكثر."', name: 'محمد العلي', role: 'مدير مركز الصحة الشاملة', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face' },
+            { content: '"كطبيبة أطفال، أحتاج إلى التواصل السريع مع الأهالي. هذا النظام يساعدني في الرد على استفساراتهم على مدار الساعة."', name: 'د. فاطمة الزهراء', role: 'طبيبة أطفال', image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=100&h=100&fit=crop&crop=face' }
+        ];
+        let currentTestimonial = 0;
+        const testimonialContent = document.getElementById('testimonialContent');
+        const testimonialAuthor = document.getElementById('testimonialAuthor');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+        const prevBtn = document.getElementById('prevTestimonial');
+        const nextBtn = document.getElementById('nextTestimonial');
+        function updateTestimonial(index) {
+            currentTestimonial = index;
+            const t = testimonials[index];
+            testimonialContent.textContent = t.content;
+            testimonialAuthor.innerHTML = '<img src="' + t.image + '" alt="' + t.name + '"><div><h4>' + t.name + '</h4><p>' + t.role + '</p></div>';
+            testimonialDots.forEach((dot, i) => { dot.classList.toggle('active', i === index); });
+        }
+        prevBtn.addEventListener('click', () => { updateTestimonial((currentTestimonial - 1 + testimonials.length) % testimonials.length); });
+        nextBtn.addEventListener('click', () => { updateTestimonial((currentTestimonial + 1) % testimonials.length); });
+        testimonialDots.forEach((dot, i) => { dot.addEventListener('click', () => updateTestimonial(i)); });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('شكراً لتواصلك! سنقوم بالرد عليك في أقرب وقت.');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); mobileMenu.classList.remove('active'); }
+            });
+        });
+    </script>
+</body>
+</html>
